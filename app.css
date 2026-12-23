@@ -1,38 +1,35 @@
 /* =========================================
    ORBIT — STUDENT DASHBOARD
-   Design: Editorial / Premium / Student-first
 ========================================= */
-
 :root {
-  --background: #f7f5f0;
-  --surface: #ffffff;
-  --surface-soft: #f0eee8;
-  --surface-hover: #eeece6;
+  /* ORBIT 2.0 — BRAND COLOURS */
+  --background: #F5F2EA;
+  --surface: #FFFFFF;
+  --surface-soft: #EDE9DF;
+  --surface-hover: #E7E3D9;
 
-  --ink: #28251f;
-  --ink-soft: #514d45;
-  --muted: #89847b;
+  --ink: #172B4D;
+  --ink-soft: #46546A;
+  --muted: #858B96;
 
-  --purple: #75618f;
-  --purple-dark: #57436f;
-  --purple-soft: #eee8f5;
-  --lavender: #dcd1e8;
+  --purple: #203B63;
+  --purple-dark: #172B4D;
+  --purple-soft: #E8EDF4;
+  --lavender: #C8D5E5;
 
-  --line: #e9e5dd;
-  --success: #56816a;
+  --line: #E5E0D6;
+  --success: #56816A;
 
   --sidebar-width: 258px;
 
-  --shadow:
-    0 8px 30px rgba(44, 36, 27, 0.045);
-
-  --shadow-hover:
-    0 16px 40px rgba(44, 36, 27, 0.09);
+  --shadow: 0 8px 30px rgba(23, 43, 77, 0.045);
+  --shadow-hover: 0 16px 40px rgba(23, 43, 77, 0.09);
 
   --radius-small: 12px;
   --radius-medium: 18px;
   --radius-large: 25px;
 }
+
 
 * {
   box-sizing: border-box;
@@ -390,7 +387,7 @@ a:focus-visible {
 
   padding: 0 42px;
 
-  background: rgba(247, 245, 240, 0.92);
+  background: rgba(245, 242, 234, 0.94);
   border-bottom: 1px solid var(--line);
 
   backdrop-filter: blur(16px);
@@ -484,30 +481,59 @@ a:focus-visible {
   padding: 39px 42px 30px;
 }
 
-.welcome-section {
-  min-height: 218px;
 
+.welcome-section {
+  min-height: 230px;
   position: relative;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  padding: 36px 42px;
+  padding: 38px 42px;
 
-  background:
-    radial-gradient(
-      circle at 90% 15%,
-      rgba(255, 255, 255, 0.65),
-      transparent 30%
-    ),
-    #eee8f3;
-
-  border: 1px solid #e6ddeb;
+  background: #E8EDF4;
+  border: 1px solid #D9E1EC;
   border-radius: var(--radius-large);
 
   overflow: hidden;
 }
+
+.welcome-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 570px;
+}
+
+.welcome-copy .eyebrow {
+  color: #526B91;
+}
+
+.welcome-copy h1 {
+  max-width: 530px;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(27px, 3vw, 39px);
+  font-weight: 600;
+  letter-spacing: -1.2px;
+  line-height: 1.25;
+
+  color: #172B4D;
+}
+
+.welcome-copy h1 span {
+  color: #345782;
+}
+
+.welcome-copy p {
+  max-width: 420px;
+  margin-top: 12px;
+
+  color: #53647B;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
 
 .welcome-copy {
   position: relative;
@@ -580,7 +606,7 @@ a:focus-visible {
   display: grid;
   place-items: center;
 
-  background: var(--purple);
+  background: #172B4D;
   border: 7px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
 
@@ -589,13 +615,13 @@ a:focus-visible {
   font-family: "Playfair Display", serif;
   font-size: 33px;
 
-  box-shadow: 0 12px 30px rgba(87, 67, 111, 0.2);
+  box-shadow: 0 12px 30px rgba(23, 43, 77, 0.18);
 }
 
 .welcome-orbit {
   position: absolute;
 
-  border: 1px solid rgba(117, 97, 143, 0.25);
+  border: 1px solid rgba(23, 43, 77, 0.20);
   border-radius: 50%;
 }
 
@@ -622,8 +648,8 @@ a:focus-visible {
   top: 21px;
   right: 34px;
 
-  background: #a58abf;
-  border: 3px solid #eee8f3;
+  background: #526F99;
+  border: 3px solid #E8EDF4;
   border-radius: 50%;
 }
 
@@ -1058,7 +1084,7 @@ a:focus-visible {
    ANNOUNCEMENTS
 ========================================= */
 
-.announcements-panel {
+.announcements-panel  {
   margin-bottom: 37px;
 }
 
@@ -1857,4 +1883,113 @@ html[data-theme="dark"] .stat-primary .stat-description {
 /* Dark theme */
 html[data-theme="dark"] .live-clock {
   color: var(--purple-dark);
+}
+
+/* =========================================
+   DESKTOP SIDEBAR COLLAPSE
+========================================= */
+
+
+/* =========================================
+   DESKTOP SIDEBAR COLLAPSE
+========================================= */
+
+.desktop-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  margin-right: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 19px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.desktop-sidebar-toggle:hover {
+  background: var(--surface-soft);
+}
+
+/* Desktop sidebar behaviour */
+@media (min-width: 681px) {
+
+  .sidebar,
+  .main-area {
+    transition:
+      width 0.25s ease,
+      margin-left 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .app-layout.sidebar-collapsed .sidebar {
+    width: 82px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .app-layout.sidebar-collapsed .main-area {
+    margin-left: 82px;
+  }
+
+  .app-layout.sidebar-collapsed .app-brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .app-layout.sidebar-collapsed .app-brand > span:last-child,
+  .app-layout.sidebar-collapsed .profile-details,
+  .app-layout.sidebar-collapsed .nav-heading,
+  .app-layout.sidebar-collapsed .nav-link > span:not(.nav-icon),
+  .app-layout.sidebar-collapsed .sidebar-note {
+    display: none;
+  }
+
+  .app-layout.sidebar-collapsed .sidebar-profile {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .app-layout.sidebar-collapsed .sidebar-navigation {
+    align-items: stretch;
+  }
+
+  .app-layout.sidebar-collapsed .nav-link {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .app-layout.sidebar-collapsed .nav-link:hover {
+    transform: none;
+  }
+
+  .app-layout.sidebar-collapsed .nav-icon {
+    font-size: 20px;
+  }
+
+  .app-layout.sidebar-collapsed .sidebar-bottom {
+    padding-top: 15px;
+  }
+
+  .app-layout.sidebar-collapsed .sign-out-button {
+    justify-content: center;
+    font-size: 0;
+  }
+
+  .app-layout.sidebar-collapsed .sign-out-button span {
+    font-size: 18px;
+  }
+}
+
+/* Keep mobile navigation independent */
+@media (max-width: 680px) {
+  .desktop-sidebar-toggle {
+    display: none;
+  }
 }

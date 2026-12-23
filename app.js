@@ -7,10 +7,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const $ = selector => document.querySelector(selector);
 
+  const appLayout = $(".app-layout");
   const sidebar = $("#sidebar");
   const menuButton = $("#mobileMenuButton");
   const themeButton = $("#themeToggle");
   const signOutButton = $("#signOutButton");
+  const desktopSidebarToggle = $("#desktopSidebarToggle");
 
   const profileInitials = $("#profileInitials");
   const topbarAvatar = $("#topbarAvatar");
@@ -160,7 +162,7 @@ const dashboardTimetableList = $("#dashboardTimetableList");
 
     if (themeColor) {
       themeColor.content =
-        selectedTheme === "dark" ? "#19171e" : "#f8f6f1";
+        selectedTheme === "dark" ? "#101B2D" : "#F5F2EA";
     }
 
     return selectedTheme;
@@ -196,6 +198,56 @@ const dashboardTimetableList = $("#dashboardTimetableList");
       await saveTheme(nextTheme);
     });
   }
+
+  // =========================================
+  // DESKTOP COLLAPSIBLE SIDEBAR
+  // =========================================
+
+  
+  // =========================================
+  // DESKTOP COLLAPSIBLE SIDEBAR
+  // =========================================
+
+  function setDesktopSidebar(collapsed) {
+    if (!appLayout || !desktopSidebarToggle) return;
+
+    appLayout.classList.toggle("sidebar-collapsed", collapsed);
+
+    desktopSidebarToggle.setAttribute(
+      "aria-expanded",
+      String(!collapsed)
+    );
+
+    desktopSidebarToggle.setAttribute(
+      "aria-label",
+      collapsed ? "Expand sidebar" : "Collapse sidebar"
+    );
+
+    desktopSidebarToggle.title =
+      collapsed ? "Expand sidebar" : "Collapse sidebar";
+
+    localStorage.setItem(
+      "orbitSidebarCollapsed",
+      String(collapsed)
+    );
+  }
+
+  // Restore the saved desktop preference.
+  setDesktopSidebar(
+    localStorage.getItem("orbitSidebarCollapsed") === "true"
+  );
+
+  if (desktopSidebarToggle) {
+    desktopSidebarToggle.addEventListener("click", () => {
+      const isCollapsed =
+        appLayout.classList.contains("sidebar-collapsed");
+
+      setDesktopSidebar(!isCollapsed);
+    });
+  }
+
+ 
+
 
   // =========================================
   // MOBILE SIDEBAR
